@@ -96,7 +96,8 @@ if (is_file($depose)) {
 }
 if (!$l->complet) {                                  // temps écoulé, coupure ou faute : ce qui est posé reste, rien n'est effacé
   $etat['cours'] = ['vus' => $l->vus + ($etat['cours']['vus'] ?? [])]; $garder();
-  if ($l->faute) { @unlink($depose); dire(['erreur' => $l->faute], 500); }
+  if (is_file($depose) && !$l->pause) { @unlink($depose); $l->faute ??= 'paquet déposé incomplet'; }
+  if ($l->faute) dire(['erreur' => $l->faute], 500);
   dire(['fini' => false, 'faits' => count($l->vus), 'ecrits' => $l->ecrits] + ($l->pause ? [] : ['coupure' => (string) $reseau]));
 }
 if (!isset($l->vus['index.html'])) { @unlink($depose); dire(['erreur' => 'paquet sans page d’accueil : rien n’est effacé'], 500); }
