@@ -1,4 +1,4 @@
-# Site de Gentica Studio, sur l'hébergement OVH du domaine. Écrit par outils/publier-ovh.sh : toute retouche faite ici sera remplacée.
+# Site de Gentica Studio, sur l'hébergement OVH du domaine. Écrit par outils/mettre-en-ligne.sh : toute retouche faite ici sera remplacée.
 Options -Indexes
 DirectoryIndex index.html
 AddDefaultCharset utf-8
