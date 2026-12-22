@@ -14,10 +14,11 @@ ErrorDocument 403 /404.html
 
 RewriteEngine On
 # Une seule adresse : https et www. L'adresse technique de l'hébergement reste ouverte, pour les essais.
-# Provisoire, le 22 décembre 2026 jusqu'à 15 h : les deux adresses répondent, le temps que tous les réseaux oublient l'ancienne.
 RewriteCond %{SERVER_PORT} 80
 RewriteCond %{HTTP_HOST} gentica-studio\.fr$ [NC]
-RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=302,L,NE]
+RewriteRule ^(.*)$ https://www.gentica-studio.fr/$1 [R=301,L,NE]
+RewriteCond %{HTTP_HOST} ^gentica-studio\.fr$ [NC]
+RewriteRule ^(.*)$ https://www.gentica-studio.fr/$1 [R=301,L,NE]
 # Le son et les images des vidéos vivent ailleurs.
 RewriteRule ^tutos/(.+)$ https://medias.gentica-studio.fr/tutos/$1 [R=302,L,NE]
 RewriteRule ^formations/([a-z0-9-]+)/(affiche\.webp|partage\.jpg)$ https://medias.gentica-studio.fr/formations/$1/$2 [R=302,L,NE]
